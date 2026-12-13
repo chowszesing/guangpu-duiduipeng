@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>廣普對對碰｜港漂生活潮語大挑戰</title>
+  <title>广普对对碰｜港漂生活潮语大挑战</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-cream: #FFF8E7;
@@ -16,6 +16,8 @@
       --lemon-yellow: #FFD166;
       --watermelon-red: #EF476F;
       --sky-blue: #4EA8DE;
+      --whatsapp-green: #25D366;
+      --wechat-green: #07C160;
       --card-white: #FFFFFF;
       --border-thick: 3px solid #1E1B18;
       --shadow-hard: 5px 5px 0px #1E1B18;
@@ -30,7 +32,7 @@
     }
 
     body {
-      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", sans-serif;
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
       background-color: var(--bg-cream);
       background-image: 
         radial-gradient(#E6D7B8 2px, transparent 2px),
@@ -53,7 +55,7 @@
       padding-bottom: 32px;
     }
 
-    /* 頂部膠帶裝飾 */
+    /* 顶部胶带装饰 */
     .tape-top {
       width: 110px;
       height: 28px;
@@ -65,7 +67,7 @@
       z-index: 10;
     }
 
-    /* 卡片基礎樣式 - 打破死板工整 */
+    /* 卡片基础样式 */
     .pop-card {
       background: var(--card-white);
       border: var(--border-thick);
@@ -76,7 +78,7 @@
       transition: transform 0.2s ease;
     }
 
-    /* 標籤貼紙 */
+    /* 标签贴纸 */
     .sticker-badge {
       display: inline-block;
       background: var(--lemon-yellow);
@@ -103,7 +105,7 @@
       transform: rotate(-2deg);
     }
 
-    /* 主標題手繪感 */
+    /* 主标题手绘感 */
     .main-title {
       font-size: 30px;
       font-weight: 900;
@@ -140,7 +142,7 @@
       font-weight: 500;
     }
 
-    /* 茶餐廳餐牌風規則框 */
+    /* 茶餐厅餐牌风规则框 */
     .menu-box {
       background: #FFFDF7;
       border: 2.5px dashed var(--ink-dark);
@@ -174,7 +176,7 @@
       gap: 6px;
     }
 
-    /* 輸入框 */
+    /* 输入框 */
     .input-group {
       margin-bottom: 20px;
     }
@@ -215,11 +217,11 @@
       display: none;
     }
 
-    /* 按鈕樣式 */
+    /* 按钮样式 */
     .pop-btn {
       width: 100%;
-      padding: 16px 20px;
-      font-size: 18px;
+      padding: 15px 18px;
+      font-size: 17px;
       font-weight: 900;
       font-family: inherit;
       color: #FFFFFF;
@@ -249,7 +251,88 @@
       color: var(--ink-dark);
     }
 
-    /* 答題頁頂部狀態列 */
+    /* 分享按钮组 */
+    .share-section {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 2.5px dashed #D6CEC2;
+    }
+
+    .share-title {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: #5C554E;
+      margin-bottom: 10px;
+    }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .share-btn {
+      padding: 12px 10px;
+      font-size: 14px;
+      font-weight: 900;
+      font-family: inherit;
+      color: #FFFFFF;
+      border: 2.5px solid var(--ink-dark);
+      border-radius: 12px;
+      box-shadow: var(--shadow-hard-sm);
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.1s ease;
+    }
+
+    .share-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink-dark);
+    }
+
+    .share-btn.whatsapp {
+      background: var(--whatsapp-green);
+      color: #111;
+    }
+
+    .share-btn.wechat {
+      background: var(--wechat-green);
+      color: #fff;
+    }
+
+    /* 微信复制提示弹窗 */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink-dark);
+      color: #FFF;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 2px solid var(--lemon-yellow);
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 1000;
+      text-align: center;
+      width: 88%;
+      max-width: 380px;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 答题页顶部状态栏 */
     .quiz-header {
       display: flex;
       justify-content: space-between;
@@ -274,7 +357,7 @@
       white-space: nowrap;
     }
 
-    /* 通行印章進度條 */
+    /* 通行印章进度条 */
     .stamp-progress {
       display: flex;
       gap: 6px;
@@ -312,7 +395,7 @@
       transform: rotate(-6deg);
     }
 
-    /* 題目對話氣泡 */
+    /* 题目对话气泡 */
     .question-bubble {
       background: #FFF4D6;
       border: var(--border-thick);
@@ -335,14 +418,14 @@
       font-size: 13px;
       font-weight: 700;
       color: #5C554E;
-      background: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.75);
       padding: 6px 10px;
       border-radius: 8px;
       display: inline-block;
       margin-top: 4px;
     }
 
-    /* 錯落便條貼紙選項 */
+    /* 错落便条贴纸选项 */
     .options-list {
       display: flex;
       flex-direction: column;
@@ -429,7 +512,7 @@
       75% { transform: translateX(6px) rotate(1deg); }
     }
 
-    /* 解析貼紙框 */
+    /* 解析贴纸框 */
     .feedback-box {
       background: #F0F9FF;
       border: 2.5px solid var(--ink-dark);
@@ -457,14 +540,13 @@
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    /* 結算頁面 */
+    /* 结算页面 */
     .result-header {
       text-align: center;
       margin-bottom: 18px;
     }
 
     .score-stamp {
-      display: inline-block;
       background: var(--lemon-yellow);
       border: 3px solid var(--ink-dark);
       box-shadow: var(--shadow-hard);
@@ -492,7 +574,7 @@
       margin-top: 2px;
     }
 
-    /* 禮物開箱動畫區 */
+    /* 礼物开箱动画区 */
     .gift-stage {
       background: #FFF4D6;
       border: var(--border-thick);
@@ -519,7 +601,7 @@
       75% { transform: translateY(-5px) rotate(-3deg) scale(1.03); }
     }
 
-    /* B區零食換領券（虛線撕邊票券） */
+    /* B区零食兑换券（虚线撕边票券） */
     .voucher-ticket {
       background: #FFFFFF;
       border: 3px solid var(--ink-dark);
@@ -565,7 +647,43 @@
       margin-bottom: 6px;
     }
 
-    /* 畫面切換控制 */
+    /* 底部活动与地址信息卡片 */
+    .info-footer-card {
+      margin-top: 18px;
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink-dark);
+      border-radius: 16px;
+      box-shadow: var(--shadow-hard-sm);
+      padding: 16px;
+      transform: rotate(-0.4deg);
+    }
+
+    .info-footer-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--ink-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-footer-item {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #3D3833;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .info-footer-item:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 画面切换控制 */
     .screen {
       display: none;
     }
@@ -575,7 +693,7 @@
       animation: popIn 0.3s ease;
     }
 
-    /* 彩帶畫布 */
+    /* 彩带画布 */
     #confetti-canvas {
       position: fixed;
       top: 0;
@@ -585,57 +703,63 @@
       pointer-events: none;
       z-index: 999;
     }
-
-    .footer-note {
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: #6E665F;
-      margin-top: 16px;
-    }
   </style>
 </head>
 <body>
   <canvas id="confetti-canvas"></canvas>
+  <div id="toast" class="toast-msg"></div>
 
   <div class="phone-container">
     <div class="tape-top"></div>
 
-    <!-- 畫面 1：歡迎與輸入名字 -->
+    <!-- 画面 1：欢迎与输入名字 -->
     <div id="screen-welcome" class="pop-card screen active">
-      <div class="sticker-badge">來恩角體驗日 · 華語團契</div>
+      <div class="sticker-badge">来恩角体验日 · 华语团契</div>
       <h1 class="main-title">
-        講普通話？<br>
-        來玩<span class="highlight-wave">廣普對對碰</span>！
+        讲普通话？<br>
+        来玩<span class="highlight-wave">广普对对碰</span>！
       </h1>
       <p class="subtitle">
-        剛來香港讀書或打拼，茶餐廳落單、地鐵搭車聽到一頭霧水？測測你的港式生活潮語戰鬥力！
+        刚来香港读书或打拼，茶餐厅下单、地铁搭车听到一头雾水？测测你的港式生活潮语战斗力！
       </p>
 
       <div class="menu-box">
-        <div class="menu-box-title">📋 挑戰規則（超簡單）</div>
+        <div class="menu-box-title">📋 挑战规则（超简单）</div>
         <ul class="menu-list">
-          <li><span>🎲</span><span>題庫隨機抽出 <strong>5 題</strong>地道香港生活詞彙</span></li>
-          <li><span>🎁</span><span>答對 <strong>3 題或以上</strong>，立即解鎖驚喜禮物動畫</span></li>
-          <li><span>🥟</span><span>憑通關畫面到 <strong>B 區</strong> 換領家鄉特色小零食！</span></li>
+          <li><span>🎲</span><span>内置 <strong>25 题</strong>生活词库，每次随机抽出 <strong>5 题</strong></span></li>
+          <li><span>🎁</span><span>答对 <strong>3 题或以上</strong>，立即解锁惊喜礼物动画</span></li>
+          <li><span>🥟</span><span>凭通关画面到 <strong>B 区</strong> 兑换家乡特色小零食！</span></li>
         </ul>
       </div>
 
       <div class="input-group">
-        <label class="input-label" for="player-name">先留個大名 / 暱稱吧 👇</label>
-        <input type="text" id="player-name" class="pop-input" placeholder="例如：阿明 / 小紅書薯友..." maxlength="15" />
-        <div id="name-error" class="error-tip">⚠️ 填個名字再出發啦，方便等會兒領禮物喔！</div>
+        <label class="input-label" for="player-name">先留个大名 / 昵称吧 👇</label>
+        <input type="text" id="player-name" class="pop-input" placeholder="例如：阿明 / 小红书薯友..." maxlength="15" />
+        <div id="name-error" class="error-tip">⚠️ 填个名字再出发啦，方便等会儿领礼物喔！</div>
       </div>
 
       <button class="pop-btn" onclick="startQuiz()">
-        <span>🚀 立即開波（開始答題）</span>
+        <span>🚀 立即开波（开始答题）</span>
       </button>
+
+      <!-- 一键分享 -->
+      <div class="share-section">
+        <div class="share-title">📣 喊上港漂小伙伴一起来挑战</div>
+        <div class="share-grid">
+          <button class="share-btn whatsapp" onclick="shareToWhatsApp(false)">
+            <span>💬 WhatsApp 分享</span>
+          </button>
+          <button class="share-btn wechat" onclick="shareToWeChat(false)">
+            <span>💚 微信分享 / 复制</span>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <!-- 畫面 2：答題進行中 -->
+    <!-- 画面 2：答题进行中 -->
     <div id="screen-quiz" class="pop-card screen">
       <div class="quiz-header">
-        <div class="player-tag" id="display-name">挑戰者</div>
+        <div class="player-tag" id="display-name">挑战者</div>
         <div class="stamp-progress" id="progress-dots">
           <div class="stamp-dot active">1</div>
           <div class="stamp-dot">2</div>
@@ -646,209 +770,317 @@
       </div>
 
       <div class="question-bubble">
-        <div class="sticker-badge green" style="margin-bottom: 6px; font-size: 12px;" id="q-category">茶餐廳必備</div>
-        <div style="font-size: 14px; font-weight: 700; color: #555;">請問廣東話講的：</div>
+        <div class="sticker-badge green" style="margin-bottom: 6px; font-size: 12px;" id="q-category">茶餐厅必备</div>
+        <div style="font-size: 14px; font-weight: 700; color: #555;">请问广东话讲的：</div>
         <div class="canto-word" id="q-word">「走青」</div>
-        <div class="canto-hint" id="q-context">情境：食魚蛋粉時同夥計講「唔該走青」</div>
+        <div class="canto-hint" id="q-context">情境：吃鱼蛋粉时对伙计说「唔该走青」</div>
       </div>
 
       <div class="options-list" id="options-container">
-        <!-- 選項由 JS 動態生成 -->
+        <!-- 选项由 JS 动态生成 -->
       </div>
 
       <div class="feedback-box" id="feedback-box">
-        <div class="feedback-title" id="feedback-title">✅ 答啱咗！犀利！</div>
-        <div class="feedback-desc" id="feedback-desc">解釋說明文字</div>
+        <div class="feedback-title" id="feedback-title">✅ 答对啦！犀利！</div>
+        <div class="feedback-desc" id="feedback-desc">解释说明文字</div>
       </div>
 
       <button class="pop-btn yellow" id="next-btn" style="display: none;" onclick="nextQuestion()">
-        <span>下一題 👉</span>
+        <span>下一题 👉</span>
       </button>
     </div>
 
-    <!-- 畫面 3：結算與禮物動畫 -->
+    <!-- 画面 3：结算与礼物动画 -->
     <div id="screen-result" class="pop-card screen">
       <div class="result-header">
-        <div class="sticker-badge pink" id="result-badge">挑戰完成！</div>
-        <h2 style="font-size: 22px; font-weight: 900;" id="result-greeting">好嘢！挑戰成功</h2>
+        <div class="sticker-badge pink" id="result-badge">挑战完成！</div>
+        <h2 style="font-size: 22px; font-weight: 900;" id="result-greeting">好嘢！挑战成功</h2>
         <div class="score-stamp">
           <div class="score-num" id="final-score">4/5</div>
-          <div class="score-total">答對題數</div>
+          <div class="score-total">答对题数</div>
         </div>
         <p style="font-size: 14px; font-weight: 700; color: #4A443F;" id="result-comment">
-          你已經掌握香港生活精髓啦！
+          你已经掌握香港生活精髓啦！
         </p>
       </div>
 
-      <!-- 達標（>=3題）：顯示禮物動畫與B區換領券 -->
+      <!-- 达标（>=3题）：显示礼物动画与B区兑换券 -->
       <div id="win-gift-area" style="display: none;">
         <div class="gift-stage">
           <div id="gift-box-wrapper">
             <div class="gift-box-anim" id="gift-emoji" onclick="openGiftBox()">🎁</div>
             <div style="font-size: 14px; font-weight: 900; margin-top: 8px; color: var(--watermelon-red);">
-              ✨ 恭喜解鎖神秘禮盒！點擊禮盒拆開 ✨
+              ✨ 恭喜解锁神秘礼盒！点击礼盒拆开 ✨
             </div>
           </div>
 
           <div id="voucher-card" class="voucher-ticket" style="display: none;">
-            <span class="voucher-tag">🎉 通關獎賞憑證</span>
+            <span class="voucher-tag">🎉 通关奖赏凭证</span>
             <div style="font-size: 18px; font-weight: 900; margin-bottom: 4px;">
-              家鄉特色小零食 1 份
+              家乡特色小零食 1 份
             </div>
             <div style="font-size: 13px; color: #555; font-weight: 700;">
-              得獎者：<span id="voucher-player" style="color: var(--milk-tea);"></span>（答對 <span id="voucher-score"></span> 題）
+              得奖者：<span id="voucher-player" style="color: var(--milk-tea);"></span>（答对 <span id="voucher-score"></span> 题）
             </div>
             <div class="voucher-divider"></div>
             <div style="font-size: 13px; font-weight: 900; color: var(--ink-dark); line-height: 1.5;">
-              📍 請向現場工作人員出示此畫面，前往 <span style="background: var(--lemon-yellow); padding: 1px 5px; border-radius: 4px;">B 區</span> 換領零食及飲杯茶傾下偈！
+              📍 请向现场工作人员出示此画面，前往 <span style="background: var(--lemon-yellow); padding: 1px 5px; border-radius: 4px;">B 区</span> 兑换零食及喝杯茶聊聊天！
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 未達標（<3題）：鼓勵再試一次 -->
+      <!-- 未达标（<3题）：鼓励再试一次 -->
       <div id="lose-area" style="display: none;">
         <div class="menu-box" style="text-align: center; background: #FFF0F3;">
           <div style="font-size: 42px; margin-bottom: 6px;">💪</div>
-          <div style="font-size: 16px; font-weight: 900; margin-bottom: 6px;">差少少就拎到禮物啦！</div>
+          <div style="font-size: 16px; font-weight: 900; margin-bottom: 6px;">差一点就拿到礼物啦！</div>
           <p style="font-size: 13px; color: #555; line-height: 1.5;">
-            答對 3 題或以上就可以解鎖小禮物！題庫每次隨機抽題，不如再挑戰多一次？
+            答对 3 题或以上就可以解锁小礼物！25 题词库每次随机抽题，不如再挑战一次？
           </p>
         </div>
       </div>
 
       <button class="pop-btn green" onclick="restartQuiz()">
-        <span>🔄 再玩一次（重新隨機抽 5 題）</span>
+        <span>🔄 再玩一次（重新随机抽 5 题）</span>
       </button>
+
+      <!-- 战绩一键分享 -->
+      <div class="share-section">
+        <div class="share-title">📣 晒出你的战绩，邀请朋友来玩</div>
+        <div class="share-grid">
+          <button class="share-btn whatsapp" onclick="shareToWhatsApp(true)">
+            <span>💬 WhatsApp 晒战绩</span>
+          </button>
+          <button class="share-btn wechat" onclick="shareToWeChat(true)">
+            <span>💚 微信分享 / 复制</span>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <div class="footer-note">
-      來恩角社區體驗日 · 華語團契傾下偈
+    <!-- 页面底部：来恩角地址与开放日日期与时间 -->
+    <div class="info-footer-card">
+      <div class="info-footer-title">
+        <span>📍 来恩角社区体验日 · 活动资讯</span>
+      </div>
+      <div class="info-footer-item">
+        <span>🗓️</span>
+        <span>开放日期：1月2日（星期六）及 1月3日（星期日）</span>
+      </div>
+      <div class="info-footer-item">
+        <span>⏰</span>
+        <span>开放时间：下午 2:00 – 5:00</span>
+      </div>
+      <div class="info-footer-item">
+        <span>🏠</span>
+        <span>活动地址：大埔「来恩角」地下礼堂（邻近大埔堂，位于「哪个」台湾餐厅旁边）</span>
+      </div>
     </div>
   </div>
 
   <script>
-    // 15題香港地道生活與職場潮語題庫
+    // 25题香港地道生活与职场潮语题库
     const QUESTION_BANK = [
       {
-        category: "茶餐廳必備",
+        category: "茶餐厅必备",
         word: "「走青」",
-        context: "情境：在茶餐廳點魚蛋粉時說「唔該走青」",
-        options: ["不要加蔥花和香菜", "不要加青菜", "快點上菜", "打包帶走"],
+        context: "情境：在茶餐厅点鱼蛋粉时说「唔该走青」",
+        options: ["不要加葱花和香菜", "不要加青菜", "快点上菜", "打包带走"],
         answer: 0,
-        explanation: "「青」在茶餐廳術語指蔥花、芫荽（香菜）等綠色配料，「走青」就是不要蔥花香菜！"
+        explanation: "「青」在茶餐厅术语指葱花、芫荽（香菜）等绿色配料，「走青」就是不要葱花香菜！"
       },
       {
-        category: "茶餐廳必備",
-        word: "「飛邊」",
-        context: "情境：早餐點火腿蛋治時要求「烘底飛邊」",
-        options: ["外賣帶走", "切掉麵包皮（吐司邊）", "加多一份火腿", "對半切開"],
+        category: "茶餐厅必备",
+        word: "「飞边」",
+        context: "情境：早餐点火腿蛋治时要求「烘底飞边」",
+        options: ["外卖带走", "切掉面包皮（吐司边）", "加多一份火腿", "对半切开"],
         answer: 1,
-        explanation: "「烘底」是把麵包烤脆，「飛邊」就是去掉吐司四邊的硬皮，口感更鬆軟。"
+        explanation: "「烘底」是把面包烤脆，「飞边」就是去掉吐司四边的硬皮，口感更松软。"
       },
       {
-        category: "茶餐廳必備",
-        word: "「靚仔 / 靚女」",
-        context: "情境：茶餐廳夥計大喊「兩碗靚仔！」",
-        options: ["誇讚客人長得帥", "兩碗白米飯", "兩杯凍檸茶", "兩份菠蘿油"],
+        category: "茶餐厅必备",
+        word: "「靓仔 / 靓女」",
+        context: "情境：茶餐厅伙计大喊「两碗靓仔！」",
+        options: ["夸赞客人长得帅", "两碗白米饭", "两杯冻柠茶", "两份菠萝油"],
         answer: 1,
-        explanation: "在港式茶餐廳暗語裡，「靚仔」指白飯，「靚女」則指白粥，下次聽到別以為在叫你喔！"
+        explanation: "在港式茶餐厅暗语里，「靓仔」指白饭，「靓女」则指白粥，下次听到别以为在叫你喔！"
       },
       {
-        category: "職場與校園",
+        category: "茶餐厅必备",
+        word: "「茶走」",
+        context: "情境：点热奶茶时跟老板说「唔该一杯茶走」",
+        options: ["奶茶外带", "奶茶不加砂糖，改用炼奶冲调", "只要红茶不要奶", "去冰的冻奶茶"],
+        answer: 1,
+        explanation: "「茶走」是港式奶茶的隐藏版喝法！用炼奶代替砂糖和淡奶，口感更香滑浓郁。"
+      },
+      {
+        category: "茶餐厅必备",
+        word: "「扣底」",
+        context: "情境：点碟头饭时跟收银员说「唔该叉烧饭扣底」",
+        options: ["饭量减少（少饭）", "把菜汁淋在饭底", "用现金结账", "加一个煎蛋"],
+        answer: 0,
+        explanation: "「底」指主食（白饭或面条），「扣底」就是减少饭量，适合胃口小或减脂的朋友。"
+      },
+      {
+        category: "茶餐厅必备",
+        word: "「走甜」",
+        context: "情境：点冻柠茶或咖啡时说「唔该走甜」",
+        options: ["不要加柠檬", "完全不加糖（无糖）", "多加一点糖浆", "换成热饮"],
+        answer: 1,
+        explanation: "「走甜」就是无糖；如果想要少一点糖，则可以说「少甜」。"
+      },
+      {
+        category: "职场与校园",
         word: "「OT」",
-        context: "情境：同事無奈地說「今晚又要 OT 啦」",
-        options: ["點外賣", "加班（Overtime）", "請假休息", "開線上會議"],
+        context: "情境：同事无奈地说「今晚又要 OT 啦」",
+        options: ["点外卖", "加班（Overtime）", "请假休息", "开线上会议"],
         answer: 1,
-        explanation: "香港職場高頻英文縮寫，OT = Overtime，就是加班的意思。"
+        explanation: "香港职场高频英文缩写，OT = Overtime，就是加班的意思。"
       },
       {
-        category: "職場與校園",
+        category: "职场与校园",
         word: "「摺埋」",
-        context: "情境：大學宿舍同學說「呢排趕 Paper 要摺埋」",
-        options: ["把被子疊好", "閉關潛水、專心做事不參加社交", "準備退學", "收拾行李回家"],
+        context: "情境：大学宿舍同学说「呢排赶 Paper 要摺埋」",
+        options: ["把被子叠好", "闭关潜水、专心做事不参加社交", "准备退学", "收拾行李回家"],
         answer: 1,
-        explanation: "「摺」在廣東話潮語中形容一個人低調閉關、不出來社交聚會，專心讀書或趕工。"
+        explanation: "「摺」在广东话潮语中形容一个人低调闭关、不出来社交聚会，专心读书或赶工。"
+      },
+      {
+        category: "职场与校园",
+        word: "「射波」",
+        context: "情境：同事早上在群里说「今日唔舒服要射波」",
+        options: ["去踢足球比赛", "请假缺勤（临时请病假或事假）", "把工作推给别人", "提前下班"],
+        answer: 1,
+        explanation: "「射波」是香港口语，原指踢球射门，引申为临时请假不上班或不上课。"
+      },
+      {
+        category: "职场与校园",
+        word: "「执生」",
+        context: "情境：活动开始前负责人叮嘱大家「阵间大家执生啦」",
+        options: ["收拾桌面垃圾", "随机应变、见机行事", "排队集合", "检查名单"],
+        answer: 1,
+        explanation: "「执生」是非常地道的香港俗语，意思是现场灵活应变、自行处理突发状况。"
       },
       {
         category: "生活日常",
-        word: "「傾下偈」",
-        context: "情境：朋友約你「得閒飲杯茶，傾下偈」",
-        options: ["算一下帳單", "聊聊天、談談心", "比拼一下實力", "討論投資計劃"],
+        word: "「倾下偈」",
+        context: "情境：朋友约你「得闲饮杯茶，倾下偈」",
+        options: ["算一下账单", "聊聊天、谈谈心", "比拼一下实力", "讨论投资计划"],
         answer: 1,
-        explanation: "「傾偈」（讀音 king1 gai2）就是聊天的意思，也是我們今天攤位海報的標語喔！"
+        explanation: "「倾偈」（读音 king1 gai2）就是聊天的意思，也是我们今天摊位海报的标语喔！"
       },
       {
         category: "生活日常",
-        word: "「唔該」vs「多謝」",
-        context: "情境：別人幫你按住電梯門，應該說哪一個？",
-        options: ["多謝", "唔該", "拜託", "隨便"],
+        word: "「唔该」vs「多谢」",
+        context: "情境：别人帮你按住电梯门，应该说哪一个？",
+        options: ["多谢", "唔该", "拜托", "随便"],
         answer: 1,
-        explanation: "別人提供服務或幫忙（如按電梯、點餐）說「唔該」；收到禮物或別人請吃飯才說「多謝」。"
+        explanation: "别人提供服务或帮忙（如按电梯、点餐）说「唔该」；收到礼物或别人请吃饭才说「多谢」。"
       },
       {
-        category: "情緒與狀態",
+        category: "生活日常",
+        word: "「搭台」",
+        context: "情境：中午吃饭人多，店员问「介唔介意搭台？」",
+        options: ["帮忙擦一下桌子", "和陌生人拼桌坐一起", "坐到店门外", "自己端菜上桌"],
+        answer: 1,
+        explanation: "香港餐厅午市经常客满，「搭台」就是拼桌，和同桌陌生人各自吃各自的。"
+      },
+      {
+        category: "生活日常",
+        word: "「湿湿碎」",
+        context: "情境：朋友请你帮个小忙，你爽快回应「湿湿碎啦！」",
+        options: ["地上很多水渍", "小事一桩、微不足道", "心情很低落", "东西摔碎了"],
+        answer: 1,
+        explanation: "「湿湿碎」形容事情非常简单、小意思，举手之劳就能搞定。"
+      },
+      {
+        category: "生活日常",
+        word: "「找数」",
+        context: "情境：吃完饭大家准备离开时说「我去找数先」",
+        options: ["寻找座位", "结账买单（或兑现承诺）", "数一下人数", "找零钱"],
+        answer: 1,
+        explanation: "「找数」在日常生活中指结账付钱；在网络潮语中也指「兑现之前立下的 Flag」。"
+      },
+      {
+        category: "生活日常",
+        word: "「水鱼」",
+        context: "情境：买完东西发现贵了一倍，朋友笑你「做咗水鱼」",
+        options: ["游泳很厉害", "冤大头、被人宰了", "非常聪明机灵", "请客吃饭的人"],
+        answer: 1,
+        explanation: "「水鱼」指容易被骗、花高价买了不值钱东西的「冤大头」。"
+      },
+      {
+        category: "情绪与状态",
         word: "「世一」",
-        context: "情境：朋友吃到超好吃的蛋撻大讚「呢間世一！」",
-        options: ["世界第一（超級無敵好）", "世代第一名", "只此一次", "價格第一貴"],
+        context: "情境：朋友吃到超好吃的蛋挞大赞「呢间世一！」",
+        options: ["世界第一（超级无敌好）", "世代第一名", "只此一次", "价格第一贵"],
         answer: 0,
-        explanation: "「世一」是「世界第一」的簡稱，用來誇讚某樣東西或食物非常棒、無可替代。"
+        explanation: "「世一」是「世界第一」的简称，用来夸赞某样东西或食物非常棒、无可替代。"
       },
       {
-        category: "情緒與狀態",
+        category: "情绪与状态",
         word: "「佛系」",
-        context: "情境：面對抽籤結果，同學笑稱「我好佛系嘅」",
-        options: ["每天吃素念經", "不強求、隨緣、心態平和", "非常焦慮緊張", "打算去寺廟旅行"],
+        context: "情境：面对抽签结果，同学笑称「我好佛系嘅」",
+        options: ["每天吃素念经", "不强求、随缘、心态平和", "非常焦虑紧张", "打算去寺庙旅行"],
         answer: 1,
-        explanation: "「佛系」形容不爭不搶、一切隨緣、順其自然的生活態度。"
+        explanation: "「佛系」形容不争不抢、一切随缘、顺其自然的生活态度。"
       },
       {
-        category: "生活日常",
-        word: "「搭檯」",
-        context: "情境：中午吃飯人多，店員問「介唔介意搭檯？」",
-        options: ["幫忙擦一下桌子", "和陌生人拼桌坐一起", "坐到店門外", "自己端菜上桌"],
+        category: "情绪与状态",
+        word: "「Chur」（读音：车）",
+        context: "情境：期末考试周，大家都在喊「呢个礼拜好 Chur 啊」",
+        options: ["节奏紧凑、压力大、被催得很紧", "天气非常寒冷", "心情非常放松", "准备开车去兜风"],
+        answer: 0,
+        explanation: "「Chur」是香港大学生和职场人最爱用的潮语，形容日程密集、工作量爆棚或被人催促。"
+      },
+      {
+        category: "情绪与状态",
+        word: "「好颓」",
+        context: "情境：连续熬夜复习后，室友感叹「今日个人好颓」",
+        options: ["打扮很时尚", "没精神、疲惫懒散、不想动", "非常兴奋激动", "肚子很饿"],
         answer: 1,
-        explanation: "香港餐廳午市經常客滿，「搭檯」就是拼桌，和同桌陌生人各自吃各自的。"
+        explanation: "「颓」在香港高校常用来形容熬夜后精神萎靡、懒洋洋不想出门的状态（如「颓饭」指随便吃一顿）。"
       },
       {
         category: "出行交通",
-        word: "「飛站」",
-        context: "情境：坐小巴時忘了喊下車，結果「飛站」了",
-        options: ["車子開得像飛一樣快", "巴士或小巴過站不停、直接開過", "地鐵站臨時關閉", "買了頭等車票"],
+        word: "「飞站」",
+        context: "情境：坐小巴时忘了喊下车，结果「飞站」了",
+        options: ["车子开得像飞一样快", "巴士或小巴过站不停、直接开过", "地铁站临时关闭", "买了头等车票"],
         answer: 1,
-        explanation: "「飛站」指公共交通工具沒有在該站停靠直接駛過，坐香港小巴記得要大聲喊「有落」！"
+        explanation: "「飞站」指公共交通工具没有在该站停靠直接驶过，坐香港小巴记得要大声喊「有落」！"
       },
       {
-        category: "生活日常",
-        word: "「濕濕碎」",
-        context: "情境：朋友請你幫個小忙，你爽快回應「濕濕碎啦！」",
-        options: ["地上很多水漬", "小事一樁、微不足道", "心情很低落", "東西摔碎了"],
+        category: "出行交通",
+        word: "「有落」",
+        context: "情境：红色小巴快到目的地时，乘客大喊「前面转弯有落！」",
+        options: ["外面下雨了", "有人要下车（请停车）", "东西掉在地上了", "还有空座位"],
         answer: 1,
-        explanation: "「濕濕碎」形容事情非常簡單、小意思，舉手之勞就能搞定。"
+        explanation: "香港红色小巴没有按铃，到站前必须大声喊「XX有落，唔该！」司机才会靠边停车。"
       },
       {
-        category: "情緒與狀態",
-        word: "「Chur」（讀音：車）",
-        context: "情境：期末考試週，大家都在喊「呢個禮拜好 Chur 啊」",
-        options: ["節奏緊湊、壓力大、被催得很緊", "天氣非常寒冷", "心情非常放鬆", "準備開車去兜風"],
-        answer: 0,
-        explanation: "「Chur」是香港大學生和職場人最愛用的潮語，形容日程密集、工作量爆棚或被人催促。"
+        category: "出行交通",
+        word: "「八达通嘟一嘟」",
+        context: "情境：进地铁闸机或便利店付款时「嘟一嘟」",
+        options: ["按喇叭提醒行人", "刷卡感应付款", "打电话确认", "拍照打卡"],
+        answer: 1,
+        explanation: "因为刷八达通卡时会发出「嘟」的一声，香港人习惯把刷卡直接称为「嘟卡」或「嘟一嘟」。"
       },
       {
-        category: "購物消費",
-        word: "「格價」",
-        context: "情境：買家電前先上網「格價」",
-        options: ["看商品規格參數", "貨比三家、比較不同店舖的價格", "討價還價砍一半", "分期付款"],
+        category: "购物消费",
+        word: "「格价」",
+        context: "情境：买家电前先上网「格价」",
+        options: ["看商品规格参数", "货比三家、比较不同店铺的价格", "讨价还价砍一半", "分期付款"],
         answer: 1,
-        explanation: "「格價」就是比價的意思，香港還有專門的比價網站叫 Price.com.hk（格價網）。"
+        explanation: "「格价」就是比价的意思，香港还有专门的比价网站叫 Price.com.hk（格价网）。"
       },
       {
-        category: "茶餐廳必備",
-        word: "「茶走」",
-        context: "情境：點熱奶茶時跟老闆說「唔該一杯茶走」",
-        options: ["奶茶外帶", "奶茶不加砂糖，改用煉奶沖調", "只要紅茶不要奶", "去冰的凍奶茶"],
+        category: "购物消费",
+        word: "「散纸」",
+        context: "情境：坐小巴投币时发现身上没有「散纸」",
+        options: ["废纸张", "零钱（硬币或小面额纸币）", "购物小票", "纸巾"],
         answer: 1,
-        explanation: "「茶走」是港式奶茶的隱藏版喝法！用煉奶代替砂糖和淡奶，口感更香滑濃郁。"
+        explanation: "「散纸」就是零钱的意思，大面额钞票（如500元、1000元）则称为「大牛」或「金牛」。"
       }
     ];
 
@@ -856,9 +1088,9 @@
     let currentIndex = 0;
     let score = 0;
     let playerName = "";
-    let answerResults = []; // 記錄每題對錯
+    let answerResults = [];
 
-    // 洗牌算法隨機抽 5 題
+    // 洗牌算法随机抽 5 题
     function pickRandomQuestions(count = 5) {
       const shuffled = [...QUESTION_BANK];
       for (let i = shuffled.length - 1; i > 0; i--) {
@@ -920,7 +1152,7 @@
     function renderQuestion() {
       renderProgressDots();
       const q = currentQuestions[currentIndex];
-      document.getElementById('q-category').textContent = `第 ${currentIndex + 1}/5 題 · ${q.category}`;
+      document.getElementById('q-category').textContent = `第 ${currentIndex + 1}/5 题 · ${q.category}`;
       document.getElementById('q-word').textContent = q.word;
       document.getElementById('q-context').textContent = q.context;
 
@@ -957,13 +1189,13 @@
         btnElement.classList.add('selected-correct');
         feedbackBox.style.background = '#E6FCF5';
         feedbackTitle.style.color = '#087F5B';
-        feedbackTitle.textContent = '🎉 答啱咗！你好犀利！';
+        feedbackTitle.textContent = '🎉 答对啦！你好犀利！';
       } else {
         btnElement.classList.add('selected-wrong');
         allBtns[q.answer].classList.add('selected-correct');
         feedbackBox.style.background = '#FFF0F3';
         feedbackTitle.style.color = '#C92A2A';
-        feedbackTitle.textContent = '😅 差少少！正確答案係 ' + ['A', 'B', 'C', 'D'][q.answer];
+        feedbackTitle.textContent = '😅 差一点！正确答案是 ' + ['A', 'B', 'C', 'D'][q.answer];
       }
 
       feedbackDesc.textContent = q.explanation;
@@ -973,8 +1205,8 @@
       const nextBtn = document.getElementById('next-btn');
       nextBtn.style.display = 'flex';
       nextBtn.innerHTML = currentIndex === 4 
-        ? '<span>🏆 查看成績與禮物</span>' 
-        : '<span>下一題 👉</span>';
+        ? '<span>🏆 查看成绩与礼物</span>' 
+        : '<span>下一题 👉</span>';
     }
 
     function nextQuestion() {
@@ -997,11 +1229,11 @@
       const comment = document.getElementById('result-comment');
 
       if (score >= 3) {
-        badge.textContent = '🎊 挑戰成功！';
-        greeting.textContent = `太強啦，${playerName}！`;
+        badge.textContent = '🎊 挑战成功！';
+        greeting.textContent = `太强啦，${playerName}！`;
         comment.textContent = score === 5 
-          ? '滿分通關！你根本就是地道香港通！' 
-          : '成功答對 3 題以上，解鎖 B 區小禮物！';
+          ? '满分通关！你根本就是地道香港通！' 
+          : '成功答对 3 题以上，解锁 B 区小礼物！';
         
         winArea.style.display = 'block';
         loseArea.style.display = 'none';
@@ -1012,9 +1244,9 @@
 
         fireConfetti();
       } else {
-        badge.textContent = '加油再試一次';
-        greeting.textContent = `${playerName}，再接再厲！`;
-        comment.textContent = '剛來香港很正常，多玩一次就熟啦！';
+        badge.textContent = '加油再试一次';
+        greeting.textContent = `${playerName}，再接再厉！`;
+        comment.textContent = '刚来香港很正常，多玩一次就熟啦！';
         winArea.style.display = 'none';
         loseArea.style.display = 'block';
       }
@@ -1035,7 +1267,68 @@
       switchScreen('screen-quiz');
     }
 
-    // 輕量級五彩紙屑慶祝動畫
+    // 生成分享文案与链接
+    function getSharePayload(withScore) {
+      const pageUrl = window.location.href;
+      if (withScore && playerName) {
+        return `我在大埔「来恩角」社区体验日玩【广普对对碰】答对了 ${score}/5 题！你也来测测你的港式生活潮语战斗力，答对3题还能领家乡零食喔 👉 ${pageUrl}`;
+      }
+      return `讲普通话？倾下偈！快来玩【广普对对碰】测测你的香港生活潮语战斗力，答对3题还能在1月2-3日大埔来恩角体验日领小礼物 👉 ${pageUrl}`;
+    }
+
+    // 一键分享到 WhatsApp
+    function shareToWhatsApp(withScore) {
+      const text = encodeURIComponent(getSharePayload(withScore));
+      const waUrl = `https://api.whatsapp.com/send?text=${text}`;
+      window.open(waUrl, '_blank');
+    }
+
+    // 微信分享（支持手机系统原生分享面板，并自动复制文案与链接方便粘贴到微信）
+    async function shareToWeChat(withScore) {
+      const shareText = getSharePayload(withScore);
+      const pageUrl = window.location.href;
+
+      // 复制到剪贴板
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareText);
+        } else {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = shareText;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+        }
+        showToast('✅ 已复制挑战文案与链接！请打开微信粘贴发送给好友或朋友圈');
+      } catch (err) {
+        showToast('请点击浏览器右上角「···」分享给微信好友');
+      }
+
+      // 若浏览器支持 Web Share API（移动端 Safari / Chrome），同步唤起系统分享菜单
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: '广普对对碰｜港漂生活潮语大挑战',
+            text: shareText,
+            url: pageUrl
+          });
+        } catch (e) {
+          // 用户取消原生分享时不报错
+        }
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+
+    // 轻量级五彩纸屑庆祝动画
     function fireConfetti() {
       const canvas = document.getElementById('confetti-canvas');
       const ctx = canvas.getContext('2d');
@@ -1065,7 +1358,7 @@
         pieces.forEach(p => {
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.35; // 重力
+          p.vy += 0.35;
           p.rot += p.vRot;
 
           ctx.save();
